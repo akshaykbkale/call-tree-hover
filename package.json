@@ -1,0 +1,65 @@
+{
+  "name": "call-tree-hover",
+  "displayName": "Call Tree Hover",
+  "description": "Hover over a function to see an interactive call tree of all functions it calls, recursively.",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": [
+    "onLanguage:javascript",
+    "onLanguage:typescript",
+    "onLanguage:javascriptreact",
+    "onLanguage:typescriptreact"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "callTree.showPanel",
+        "title": "Call Tree: Show Panel"
+      },
+      {
+        "command": "callTree.debug",
+        "title": "Call Tree: Debug (check if active)"
+      }
+    ],
+    "configuration": {
+      "title": "Call Tree Hover",
+      "properties": {
+        "callTree.maxDepth": {
+          "type": "number",
+          "default": 3,
+          "minimum": 1,
+          "maximum": 10,
+          "description": "Maximum depth of the call tree to display"
+        },
+        "callTree.showInHover": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show call tree in the hover tooltip"
+        },
+        "callTree.autoOpenPanel": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically open the side panel on hover"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc --noEmit",
+    "build": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.20.0",
+    "typescript": "^5.3.0",
+    "@vscode/vsce": "^2.24.0"
+  }
+}
